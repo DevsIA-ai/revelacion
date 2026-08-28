@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mis 4 Años & Revelación · Luis Cristopher · 29.08</title>
+<title>Revelación · ¿Niña o niño? · 29.08</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,25 +12,25 @@
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
 :root {
-  --rose:       #7cb2e8;
-  --rose-light: #d6e8fb;
-  --rose-dark:  #4a86c9;
-  --gold:       #a9cdf2;
-  --gold-light: #e2eefb;
-  --gold-dark:  #6ba3dd;
-  --cream:      #f5faff;
-  --warm:       #e8f3fd;
-  --dark:       #39628f;
-  --dark-mid:   #436d9b;
-  --dark-warm:  #4d78a6;
-  --text:       #2b4a6b;
-  --text-muted: #7a93ad;
+  --rose:       #c9a86a;
+  --rose-light: #f1e6c9;
+  --rose-dark:  #a07d3c;
+  --gold:       #d9bd7c;
+  --gold-light: #ece0c1;
+  --gold-dark:  #b6934f;
+  --cream:      #faf5ea;
+  --warm:       #f3ebd7;
+  --dark:       #7c6238;
+  --dark-mid:   #8a6f42;
+  --dark-warm:  #94794a;
+  --text:       #574733;
+  --text-muted: #8d7a5c;
   --white:      #ffffff;
-  --pink:       #f2a9c4;
-  --pink-light: #fbe2ec;
+  --pink:       #e79ab8;
+  --pink-light: #f7e2ea;
   --blue:       #7cb2e8;
   --blue-dark:  #4a86c9;
-  --dark-deep:  #2b4d73;
+  --dark-deep:  #5c4629;
   --serif:      'Cormorant Garamond', Georgia, serif;
   --script:     'Great Vibes', cursive;
   --sans:       'Cormorant Garamond', Georgia, serif;
@@ -124,23 +124,7 @@ body { font-family: var(--sans); background: var(--cream); color: var(--text); o
 
 /* ==============================
    HERO
-   ==========w==================== */
-#hero {
-  min-height:100vh; position:relative; overflow:hidden;
-  display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  text-align:center; padding:4rem 2rem;
-  background:radial-gradient(circle at 30% 20%,#6fa8dc 0%,#4a86c9 55%,#39628f 100%);
-}
-#hero-video {
-  position:absolute; inset:0;
-  width:100%; height:100%; object-fit:cover;
-  z-index:0; pointer-events:none;
-}
-#hero-overlay {
-  position:absolute; inset:0; z-index:1; pointer-events:none;
-  background: linear-gradient(160deg,rgba(20,30,90,.55) 0%,rgba(15,22,70,.45) 60%,rgba(8,12,45,.65) 100%);
-}
+   ============================== */
 .sparkle-float {
   position:absolute; z-index:2;
   font-size:1.3rem; opacity:.35; color:var(--gold-light);
@@ -702,11 +686,21 @@ body.env-open { overflow:hidden; }
   transform:translate(-50%,-50%);
   width:88px; height:88px;
   display:flex; align-items:center; justify-content:center;
-  filter:drop-shadow(0 4px 16px rgba(26,43,143,.5));
+  filter:drop-shadow(0 4px 16px rgba(120,90,40,.45));
   z-index:6;
   transition:opacity .3s .15s, transform .3s .15s;
 }
 .env-seal img { width:100%; height:100%; object-fit:contain; }
+/* Sello provisional (mientras se define el definitivo) */
+.env-seal--tmp {
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #e7cd8f, #c9a86a 55%, #a07d3c 100%);
+  color:#fff6e2;
+  font-family:var(--script);
+  font-size:2.7rem; line-height:1;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.4), inset 0 0 0 6px rgba(160,125,60,.45);
+  text-shadow:0 1px 3px rgba(120,90,40,.5);
+}
 .env-box.open .env-seal {
   opacity:0; transform:translate(-50%,-50%) scale(.45);
 }
@@ -765,33 +759,10 @@ body.env-open { overflow:hidden; }
 }
 
 /* ==============================
-   MODOS: Cumpleaños / Revelación
+   INVITACIÓN ÚNICA: Revelación
    ============================== */
-/* Antes de elegir (y en cada modo) se oculta lo que no corresponde */
-body:not(.mode-cumple):not(.mode-revelacion) .mode-cumple-only,
-body:not(.mode-cumple):not(.mode-revelacion) .mode-revelacion-only,
-body.mode-cumple     .mode-revelacion-only,
-body.mode-revelacion .mode-cumple-only { display:none !important; }
-
-/* La REVELACIÓN usa paleta NEUTRA (no sabemos si es niña o niño):
-   verde salvia + crema + amarillo suave. Recolorea toda la invitación
-   de revelación redefiniendo las variables. */
-body.mode-revelacion {
-  --rose:       #93bf9c;
-  --rose-light: #dcecdf;
-  --rose-dark:  #5f9270;
-  --gold:       #e4cd8a;
-  --gold-light: #f3ead2;
-  --gold-dark:  #c3a45c;
-  --cream:      #f9f6ee;
-  --warm:       #f0ebdb;
-  --dark:       #50705a;
-  --dark-mid:   #587a62;
-  --dark-warm:  #60836a;
-  --dark-deep:  #3f5a48;
-  --text:       #3f5245;
-  --text-muted: #84918a;
-}
+.mode-cumple-only { display:none !important; }
+/* Paleta beige + dorado: definida directamente en :root */
 
 /* --- Pantalla de elección (dentro del sobre) --- */
 .env-choice {
@@ -815,33 +786,11 @@ body.mode-revelacion {
 .env-choice-arrow { margin-left:auto; color:var(--rose); font-size:1.1rem; flex-shrink:0; }
 .env-choice--rev .env-choice-arrow { color:var(--pink); }
 
-/* --- Botón flotante para cambiar de invitación (fijo, te sigue) --- */
-#switch-btn {
-  position:fixed; right:1.15rem; bottom:1.15rem;
-  z-index:190; display:none; align-items:center; gap:.55rem;
-  padding:.7rem 1.35rem; border:none; border-radius:50px;
-  background:var(--rose); color:#fff; cursor:pointer;
-  font-family:var(--sans); font-size:.62rem; font-weight:600;
-  letter-spacing:.14em; text-transform:uppercase;
-  box-shadow:0 8px 26px rgba(57,98,143,.4);
-  transition:background .3s, transform .15s;
-}
-body.mode-cumple #switch-btn,
-body.mode-revelacion #switch-btn { display:inline-flex; }
-body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px rgba(80,112,90,.45); }
-#switch-btn:hover { transform:translateY(-2px); }
-#switch-btn:active { transform:scale(.97); }
-.switch-emoji { font-size:1rem; }
-@media(max-width:480px){
-  #switch-btn { right:.7rem; bottom:.7rem; padding:.6rem 1rem; font-size:.56rem; }
-}
-
 /* --- Hero de Revelación --- */
 #hero-revelacion {
   min-height:100vh; position:relative; overflow:hidden;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   text-align:center; padding:4rem 2rem;
-  background:transparent;
 }
 #hero-revelacion .hero-pre { color:var(--rose-dark); }
 #hero-revelacion .hero-names { color:var(--rose-dark); text-shadow:0 2px 24px rgba(255,255,255,.5); }
@@ -949,106 +898,81 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
   }
 }
 
-/* --- Fondo fijo de toda la invitación (queda quieto mientras se hace scroll) --- */
-.fixed-bg {
-  position: fixed; inset: 0; z-index: -2;
-  background-size: cover; background-position: center; background-repeat: no-repeat;
+/* =========================================================
+   FONDO E IMAGEN — la foto vive SOLO en el hero
+   ========================================================= */
+#hero-revelacion {
+  background:
+    linear-gradient(180deg, rgba(250,245,234,.28) 0%, rgba(250,245,234,.55) 60%, #faf5ea 100%),
+    url('fondo revelacion.jpg') center / cover no-repeat;
 }
-.fixed-bg--cumple      { background-image: url('fondo mayor.png'); }
-.fixed-bg--revelacion  { background-image: url('fondo revelacion.jpg'); }
+#hero-revelacion .hero-pre,
+#hero-revelacion .hero-date,
+#hero-revelacion .hero-quote { text-shadow: 0 1px 10px rgba(255,255,255,.85); }
+#hero-revelacion .hero-names { text-shadow: 0 2px 22px rgba(255,255,255,.9); }
 
-/* Secciones con fondo transparente (se ve la imagen fija al 100%):
-   se agrega sombra de texto en vez de tapar la imagen, para mantener la legibilidad. */
-#familia, #details, #gifts, #dresscode, #contact, #revelacion, #hero-revelacion {
-  text-shadow:
-    0 0 4px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.95),
-    0 0 10px rgba(255,255,255,.9), 0 0 18px rgba(255,255,255,.7),
-    0 1px 2px rgba(255,255,255,.9);
-}
-#countdown, #rsvp {
-  text-shadow:
-    0 0 4px rgba(0,0,0,.7), 0 0 4px rgba(0,0,0,.7),
-    0 0 10px rgba(0,0,0,.6), 0 0 18px rgba(0,0,0,.4),
-    0 1px 2px rgba(0,0,0,.7);
+/* =========================================================
+   SECCIONES ALTERNADAS — beige y dorado
+   ========================================================= */
+#countdown  { background: linear-gradient(160deg,#ecdcad,#e2ce99); }
+#familia    { background: #faf5ea; }
+#details    { background: linear-gradient(160deg,#ecdcad,#e2ce99); }
+#revelacion { background: #faf5ea; }
+#dresscode  { background: linear-gradient(160deg,#ecdcad,#e2ce99); }
+#gifts      { background: #faf5ea; }
+#rsvp       { background: linear-gradient(160deg,#7a6038,#564228); }
+#contact    { background: #faf5ea; }
+
+/* Tarjetas siempre en blanco para contrastar sobre beige/dorado */
+.familia-card { background: #fff; }
+#details .map-box { background: linear-gradient(145deg,#f0e6cc,#e2d3a6); border-color: rgba(160,130,70,.35); }
+
+#revelacion::before {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(217,189,124,.20) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(201,168,106,.16) 0%, transparent 42%);
 }
 
-/* Cards blancos (o oscuros en secciones oscuras) detrás de cada texto suelto,
-   para que nunca se pierda con la imagen de fondo. */
-#familia .eyebrow, #details .eyebrow, #gifts .eyebrow, #dresscode .eyebrow,
-#contact .eyebrow, #revelacion .eyebrow, #hero-revelacion .hero-pre {
-  background: rgba(255,255,255,.92);
-  display: inline-block;
-  padding: .4rem 1.2rem;
-  border-radius: 999px;
-  text-shadow: none;
-  box-shadow: 0 4px 18px rgba(0,0,0,.08);
-}
-#familia .section-title, #details .section-title, #gifts .section-title,
-#dresscode .section-title, #contact .section-title, #revelacion .section-title,
-#hero-revelacion .hero-names {
-  background: rgba(255,255,255,.92);
-  display: inline-block;
-  padding: .5rem 1.5rem;
-  border-radius: 18px;
-  text-shadow: none;
-  box-shadow: 0 4px 18px rgba(0,0,0,.08);
-}
-#hero-revelacion .hero-names { padding-bottom: 0; }
-#hero-revelacion .hero-sub-line, #hero-revelacion .hero-date, #hero-revelacion .hero-quote {
-  background: rgba(255,255,255,.92);
-  display: inline-block;
-  padding: .35rem 1.1rem;
-  border-radius: 14px;
-  text-shadow: none;
-  box-shadow: 0 4px 18px rgba(0,0,0,.08);
-  margin-top: .6rem !important;
-}
-.note-card, .dresscode-note, .reveal-intro, .reveal-question {
-  background: rgba(255,255,255,.92);
-  display: inline-block;
-  padding: .7rem 1.4rem;
-  border-radius: 16px;
-  text-shadow: none;
-  box-shadow: 0 4px 18px rgba(0,0,0,.08);
-}
-.note-card { font-family: var(--serif); font-style: italic; }
-.dress-badge { background: rgba(255,255,255,.92); }
+/* Countdown sobre dorado — sin caja, texto en tono oscuro */
+#countdown .cd-label   { color:#6b5433; }
+#countdown .cd-sep     { color: rgba(107,84,51,.55); }
+#countdown .ring-track { stroke: rgba(87,71,51,.20); }
+#countdown .ring-arc   { stroke: #7c6238; }
+#countdown .ring-num   { color:#4a3d2c; }
+#countdown .ring-unit  { color: rgba(74,61,44,.75); }
 
-#rsvp .eyebrow, #rsvp .section-title, #rsvp .rsvp-deadline {
-  background: rgba(10,18,35,.82);
-  display: inline-block;
-  padding: .4rem 1.2rem;
-  border-radius: 999px;
-  text-shadow: none;
-}
-#rsvp .section-title { border-radius: 18px; padding:.5rem 1.5rem; }
+/* Notas y mensajes: solo texto, sin caja (el fondo ya es neutro) */
+.note-card { font-family: var(--serif); font-style: italic; background: none; box-shadow: none; padding: 0; }
+
+/* RSVP sobre bronce */
+#rsvp .eyebrow { color: var(--rose-light); }
+#rsvp .rsvp-deadline { color: rgba(255,255,255,.4); }
 #rsvp .rsvp-form {
-  background: rgba(10,18,35,.82);
+  background: rgba(74,61,44,.5);
   border-radius: 22px;
   padding: 2rem 1.5rem;
-  box-shadow: 0 8px 30px rgba(0,0,0,.25);
-}
-#countdown .clock-rings {
-  background: rgba(10,18,35,.78);
-  border-radius: 22px;
-  padding: 1.75rem 1.25rem;
-  display: inline-flex;
-  margin: 0 auto;
   box-shadow: 0 8px 30px rgba(0,0,0,.2);
 }
-#countdown .cd-label {
-  background: rgba(10,18,35,.82);
-  display: inline-block;
-  padding: .4rem 1.2rem;
-  border-radius: 999px;
-  text-shadow: none;
-}
+#rsvp .attend-opt { border-color: rgba(255,255,255,.28); color: rgba(255,255,255,.6); }
+#rsvp .attend-opt:hover,
+#rsvp .attend-opt.sel { border-color: var(--rose-light); color:#fff; background: rgba(255,255,255,.1); }
+#rsvp .f-textarea { border-color: rgba(255,255,255,.28); }
+
+/* =========================================================
+   SOBRE / OVERLAY — tonos beige y dorado
+   ========================================================= */
+#env-overlay { background: radial-gradient(circle at 30% 20%,#f4e7c6 0%,#e6d3a1 55%,#cdb377 100%); }
+.env-hint { color: rgba(90,74,51,.5); }
+.env-footer-script { color:#4a3d2c; text-shadow: 0 2px 12px rgba(255,255,255,.45); }
+.env-footer-date { color: rgba(74,61,44,.7); }
+.env-body-rect { background:#f6efdd; border:1px solid rgba(160,130,70,.4); }
+.env-top-flap { background: linear-gradient(165deg,#efe2c0,#e2cf9e); }
+.env-side-l, .env-side-r { background:#e7d9b3; }
+.env-bottom-v { background:#efe3c4; }
+.env-card-inner { border:1px solid rgba(160,130,70,.3); }
 </style>
 </head>
 <body>
-
-<div class="fixed-bg fixed-bg--cumple mode-cumple-only"></div>
-<div class="fixed-bg fixed-bg--revelacion mode-revelacion-only"></div>
 
 <!-- ======================== ENVELOPE OVERLAY ======================== -->
 <div id="env-overlay">
@@ -1063,35 +987,24 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
         <div class="env-side-l"></div>
         <div class="env-side-r"></div>
         <div class="env-bottom-v"></div>
-        <div class="env-seal"><img src="sello.png" alt="Sello"></div>
+        <div class="env-seal env-seal--tmp" role="img" aria-label="Sello provisional">?</div>
       </div>
     </div>
 
-    <p class="env-footer-script">Luis Cristopher</p>
+    <p class="env-footer-script">¿Niña o niño?</p>
     <p class="env-footer-date">29 · 08</p>
   </div>
 
   <!-- Fase 2: Tarjeta personalizada -->
   <div class="env-card" id="envCard">
     <div class="env-card-inner">
-      <p class="env-card-eyebrow">⭐ &nbsp;Mis 4 Años &amp; Revelación &nbsp;⭐</p>
+      <p class="env-card-eyebrow">👶 &nbsp;Revelación de Bebé&nbsp; 👶</p>
       <div class="env-card-hr"></div>
-      <p class="env-card-couple">Luis Cristopher</p>
+      <p class="env-card-couple">¿Niña o niño?</p>
       <p class="env-card-date">29 · 08</p>
       <div class="env-card-hr"></div>
-      <p class="env-card-text" style="margin-bottom:.4rem">¿Qué te gustaría ver? Puedes cambiar entre una y otra cuando quieras 💙</p>
-
-      <button class="env-choice env-choice--cumple" onclick="elegir('cumple')">
-        <span class="env-choice-emoji">🎂</span>
-        <span class="env-choice-txt"><b>Cumpleaños</b><small>Los 4 añitos de Luis Cristopher</small></span>
-        <span class="env-choice-arrow">→</span>
-      </button>
-
-      <button class="env-choice env-choice--rev" onclick="elegir('revelacion')">
-        <span class="env-choice-emoji">👶</span>
-        <span class="env-choice-txt"><b>Revelación</b><small>¿Viene niña o niño?</small></span>
-        <span class="env-choice-arrow">→</span>
-      </button>
+      <p class="env-card-text">Muy pronto sabremos si viene niña o niño.<br>¡Acompáñanos a descubrirlo! 💛</p>
+      <button class="env-ver-btn" onclick="elegir('revelacion')">Abrir la invitación</button>
     </div>
   </div>
 
@@ -1106,51 +1019,11 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
   <span class="music-label">Música</span>
 </div>
 
-<!-- BOTÓN FLOTANTE: cambiar de invitación (fijo, te sigue al hacer scroll) -->
-<button id="switch-btn" onclick="cambiarInvitacion()">
-  <span class="switch-emoji" id="switch-emoji">👶</span>
-  <span id="switch-label">Ver la Revelación</span>
-</button>
-
-<!-- NAV DOTS (se generan según la invitación elegida) -->
+<!-- NAV DOTS -->
 <nav id="nav-dots"></nav>
 
-<!-- ======================== HERO · CUMPLEAÑOS ======================== -->
-<section id="hero" class="mode-cumple-only">
-  <video id="hero-video" src="video.mp4" autoplay muted loop playsinline></video>
-  <div id="hero-overlay"></div>
-  <div class="sparkle-float" style="top:12%;left:7%;animation-delay:0s">⭐</div>
-  <div class="sparkle-float" style="top:20%;right:9%;animation-delay:1.6s">☁️</div>
-  <div class="sparkle-float" style="bottom:24%;left:10%;animation-delay:3s">⭐</div>
-  <div class="sparkle-float" style="bottom:16%;right:7%;animation-delay:.7s">☁️</div>
-  <div class="sparkle-float" style="top:42%;left:4%;animation-delay:2.1s">⭐</div>
-
-  <p class="hero-pre">Con mucho amor te invitamos</p>
-
-  <div class="divider-orn">⭐</div>
-
-  <h1 class="hero-names">
-    Luis Cristopher
-    <span class="hero-sub-line">Mis 4 añitos · ¡y voy a ser hermano mayor!</span>
-  </h1>
-
-  <div class="divider-orn">⭐</div>
-
-  <p class="hero-date">29 de Agosto</p>
-
-  <p class="hero-quote">
-    Celebremos juntos mi cuarto cumpleaños...<br>
-    ¡gracias por acompañarme en mi gran día!
-  </p>
-
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>Desplázate</span>
-  </div>
-</section>
-
 <!-- ======================== HERO · REVELACIÓN ======================== -->
-<section id="hero-revelacion" class="mode-revelacion-only">
+<section id="hero-revelacion">
   <div class="sparkle-float" style="top:12%;left:7%;animation-delay:0s">⭐</div>
   <div class="sparkle-float" style="top:20%;right:9%;animation-delay:1.6s">☁️</div>
   <div class="sparkle-float" style="bottom:24%;left:10%;animation-delay:3s">🤍</div>
@@ -1171,7 +1044,7 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
   <p class="hero-date">29 de Agosto</p>
 
   <p class="hero-quote">
-    Luis Cristopher será hermano mayor...<br>
+    Guardamos un secreto muy especial...<br>
     ¡y juntos descubriremos si viene niña o niño!
   </p>
 
@@ -1182,12 +1055,11 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
 </section>
 
 <!-- Canciones (una por invitación) -->
-<audio id="audio-cumple" loop preload="none"><source src="hermano mayor.mp3" type="audio/mpeg"></audio>
 <audio id="audio-revelacion" loop preload="none"><source src="bebe.MP3" type="audio/mpeg"></audio>
 
 <!-- ======================== COUNTDOWN ======================== -->
 <section id="countdown">
-  <span class="cd-label reveal">Faltan para mi gran día</span>
+  <span class="cd-label reveal">Faltan para la revelación</span>
 
   <div class="clock-rings">
     <div class="ring-wrap">
@@ -1259,8 +1131,7 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
     <h2 class="section-title reveal">Mis <em>papás</em></h2>
     <div class="divider-line"></div>
 
-    <img src="tom parado.png" alt="Tom" class="tom-parado reveal mode-cumple-only">
-    <img src="parado.jpg" alt="Personaje" class="tom-parado reveal mode-revelacion-only" style="border-radius:18px">
+    <img src="parado.jpg" alt="Personaje" class="tom-parado reveal" style="border-radius:18px">
 
     <div class="familia-grid" style="grid-template-columns:1fr;max-width:420px;margin:1rem auto 0">
       <div class="familia-card reveal">
@@ -1322,14 +1193,14 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
 </section>
 
 <!-- ======================== REVELACIÓN ======================== -->
-<section id="revelacion" class="mode-revelacion-only">
+<section id="revelacion">
   <div class="container">
-    <span class="eyebrow reveal">Motivo 2 · Un secreto por descubrir</span>
+    <span class="eyebrow reveal">Un secreto por descubrir</span>
     <h2 class="section-title reveal">Revelación del <em>bebé en camino</em></h2>
     <div class="divider-line"></div>
 
     <p class="reveal d1 note-card" style="color:var(--text-muted);max-width:480px;margin:1rem auto .5rem;font-size:.9rem;line-height:1.7">
-      Además del cumpleaños de Luis Cristopher, ¡pronto llegará un nuevo integrante a la familia!
+      ¡Pronto llegará un nuevo integrante a la familia!
       El futuro hermanito o hermanita nos manda este mensajito:
     </p>
 
@@ -1435,7 +1306,7 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
 </section>
 
 <!-- ======================== DRESS CODE (solo revelación) ======================== -->
-<section id="dresscode" class="mode-revelacion-only">
+<section id="dresscode">
   <div class="container">
     <span class="eyebrow reveal">Código de Vestimenta</span>
     <h2 class="section-title reveal">Viste tu <em>apuesta</em></h2>
@@ -1508,7 +1379,7 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
       </div>
 
       <div class="f-field">
-        <label class="f-label">Mensaje para Luis Cristopher y su familia</label>
+        <label class="f-label">Mensaje para la familia</label>
         <textarea class="f-textarea" id="rsvpMsg" placeholder="Déjanos un lindo mensaje ⭐"></textarea>
       </div>
 
@@ -1542,7 +1413,7 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
             </svg>
             Llamar
           </a>
-          <a href="https://wa.me/524463009471?text=Hola%2C%20tengo%20una%20duda%20sobre%20la%20celebraci%C3%B3n%20de%20Luis%20Cristopher%20%E2%AD%90"
+          <a href="https://wa.me/524463009471?text=Hola%2C%20tengo%20una%20duda%20sobre%20la%20revelaci%C3%B3n%20del%20beb%C3%A9%20%E2%AD%90"
              target="_blank" rel="noopener"
              class="btn-pill"
              style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none">
@@ -1559,8 +1430,8 @@ body.mode-revelacion #switch-btn { background:var(--rose); box-shadow:0 8px 26px
 
 <!-- FOOTER -->
 <footer>
-  <p class="footer-names">Luis Cristopher</p>
-  <p class="footer-date">29 · 08 · Mis 4 Años &amp; Revelación de Bebé</p>
+  <p class="footer-names">¿Niña o niño?</p>
+  <p class="footer-date">29 · 08 · Revelación de Bebé</p>
   <div class="footer-orn"><span class="footer-gem">⭐</span></div>
 </footer>
 
@@ -1586,41 +1457,20 @@ function openEnvelope(){
   }, 720);
 }
 
-/* ---- ELECCIÓN Y CAMBIO DE INVITACIÓN ---- */
-function aplicarModo(mode){
-  document.body.classList.remove('mode-cumple','mode-revelacion');
-  document.body.classList.add('mode-' + mode);
-  currentMode = mode;
-  // Botón flotante muestra la OTRA invitación
-  const emoji = document.getElementById('switch-emoji');
-  const label = document.getElementById('switch-label');
-  if(mode === 'cumple'){ emoji.textContent = '👶'; label.textContent = 'Ver la Revelación'; }
-  else                 { emoji.textContent = '🎂'; label.textContent = 'Ver el Cumpleaños'; }
-  buildNav(mode);
-}
-
-/* Desde el sobre: elige e ingresa a la invitación */
-function elegir(mode){
-  aplicarModo(mode);
+/* ---- ENTRAR A LA INVITACIÓN (desde el sobre) ---- */
+function elegir(){
+  document.body.classList.add('mode-revelacion');
   const ov = document.getElementById('env-overlay');
   ov.classList.add('hide');
   document.body.classList.remove('env-open');
   setTimeout(function(){ ov.style.display = 'none'; }, 750);
   window.scrollTo(0, 0);
-  playModeAudio(mode);
-}
-
-/* Botón flotante: alterna entre cumpleaños y revelación */
-function cambiarInvitacion(){
-  const next = (currentMode === 'cumple') ? 'revelacion' : 'cumple';
-  aplicarModo(next);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  playModeAudio(next);
+  playModeAudio('revelacion');
 }
 
 /* ---- COUNTDOWN ---- */
 const CIRC = 276.46;
-const QUINCE = new Date('2026-08-29T15:00:00');
+const QUINCE = new Date('2027-08-29T15:00:00');
 
 function pad(n){ return String(Math.floor(n)).padStart(2,'0'); }
 
@@ -1668,7 +1518,6 @@ revEls.forEach(el => revObs.observe(el));
 
 /* ---- NAV DOTS (dinámicos según la invitación) ---- */
 const NAV = {
-  cumple:     ['hero','countdown','familia','details','gifts','rsvp','contact'],
   revelacion: ['hero-revelacion','countdown','familia','details','revelacion','dresscode','gifts','rsvp','contact']
 };
 const navEl = document.getElementById('nav-dots');
@@ -1698,18 +1547,18 @@ function buildNav(mode){
   }, { threshold: 0.45 });
   navSecs.forEach(id => { const el = document.getElementById(id); if(el) secObs.observe(el); });
 }
+buildNav('revelacion');
 
-/* ---- MÚSICA (una canción por invitación) ---- */
+/* ---- MÚSICA ---- */
 let playing = false;
-let currentMode = 'cumple';
+let currentMode = 'revelacion';
 const musicBtn = document.getElementById('music-btn');
 const wavesEl  = document.getElementById('waves');
 
 const modeAudios = {
-  cumple:     document.getElementById('audio-cumple'),
   revelacion: document.getElementById('audio-revelacion')
 };
-const allAudios = [modeAudios.cumple, modeAudios.revelacion];
+const allAudios = [modeAudios.revelacion];
 function currentAudio(){ return modeAudios[currentMode]; }
 
 /* Pausa todas las pistas menos la indicada */
@@ -1769,7 +1618,7 @@ function sendWhatsApp(){
   const asistencia = attendVal === 'yes' ? 'Sí asistiremos' : attendVal === 'no' ? 'Lo siento, no podremos asistir' : '(sin seleccionar)';
   const apuesta = guessVal ? `\nMi apuesta: creo que es ${guessVal}` : '';
   const msg = document.getElementById('rsvpMsg').value.trim();
-  let texto = `¡Hola! \n\nConfirmación para el cumpleaños #4 y la revelación de bebé de Luis Cristopher (29 de Agosto).\n${asistencia}${apuesta}`;
+  let texto = `¡Hola! \n\nConfirmación para la revelación de bebé (29 de Agosto).\n${asistencia}${apuesta}`;
   if(msg) texto += `\n\nMensaje: ${msg}`;
   if(!WHATSAPP_TEL){
     alert('El número de contacto está pendiente de proporcionar. ¡Muy pronto podrás confirmar tu asistencia por aquí! ⭐');
